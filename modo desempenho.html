@@ -1,0 +1,475 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.HTML">
+  <title>Arrt - Reciclagem</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #000000, #a09b0be8);
+      color:white;
+      min-height:100vh;
+      overflow:hidden;
+    }
+    link{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: medium;
+        font-style: italic;
+        color: #a09b0be8;
+    }
+
+    .tela{
+      width:100%;
+      height:100vh;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      padding:20px;
+      text-align:center;
+    }
+
+    .ativa{
+      display:flex;
+    }
+
+    h1{
+      font-size:75px;
+      margin-bottom:20px;
+      text-shadow:2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    h2{
+      margin-bottom:20px;
+      font-size:38px;
+    }
+
+    p{
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    button{
+      margin-top:20px;
+      padding:15px 35px;
+      border:none;
+      border-radius:12px;
+      background:white;
+      color:#1b5e20;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#e8f5e9;
+    }
+
+    .box{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:20px;
+      width:90%;
+      max-width:900px;
+      backdrop-filter: blur(10px);
+      overflow-y:auto;
+      max-height:90vh;
+    }
+
+    select{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      font-size:18px;
+      margin-top:15px;
+      outline:none;
+    }
+
+    .secao{
+      margin-top:25px;
+      text-align:left;
+    }
+
+    .secao h3{
+      margin-bottom:10px;
+      color:#dcedc8;
+      font-size:24px;
+    }
+
+    ul{
+      margin-left:20px;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .descricao{
+      margin-top:15px;
+      font-size:18px;
+      text-align:justify;
+    }
+
+    #imagemReutilizacao {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 15px;
+      border-radius: 12px;
+      display: block;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<section id="inicio" class="tela ativa">
+
+  <h1>Projeto</h1>
+  <h1>ARRTC</h1>
+
+  <button onclick="abrirPesquisa()">Iniciar</button>
+
+</section>
+
+<section id="pesquisa" class="tela">
+
+  <div class="box">
+
+    <h2>Escolha um material que você deseja pesquisar</h2>
+
+    <select id="material">
+
+      <option value="">Selecione um material</option>
+      <option value="Plástico">Plástico</option>
+      <option value="Papel">Papel</option>
+      <option value="Vidro">Vidro</option>
+      <option value="Metal">Metal</option>
+      <option value="Papelão">Papelão</option>
+      <option value="Borracha">Borracha</option>
+      <option value="Madeira">Madeira</option>
+      <option value="Eletrônicos">Eletrônicos</option>
+
+    </select>
+
+    <button onclick="mostrarInformacoes()">Pesquisar</button>
+
+  </div>
+
+</section>
+
+<section id="resultado" class="tela">
+
+  <div class="box">
+
+    <h2 id="tituloMaterial"></h2>
+
+    <p class="descricao" id="descricao"></p>
+
+    <div class="secao">
+      <h3>Formas de Reutilização</h3>
+      <ul id="reutilizacao"></ul>
+      <img id="imagemReutilizacao" src="" alt="Exemplo de reutilização plastico" style="display:none;">
+      <p class="legendaImagem" id="legendaImagem"></p>
+      <a id="linkVideo" href="" target="_blank" style="display:none; color:white;"> ▶ Assistir vídeo de exemplo
+      </a>
+      <a id="linkVideo2" href="" target="_blank" style="display:none; color:white;">
+        ▶ Assistir vídeo de exemplo
+      </a>
+    </div>
+
+    <div class="secao">
+      <h3>Processo de Reciclagem</h3>
+      <ul id="reciclagem"></ul>
+    </div>
+
+    <div class="secao">
+      <h3>Impactos Ambientais Positivos</h3>
+      <ul id="impacto"></ul>
+    </div>
+
+    <div class="secao">
+      <h3>Curiosidades</h3>
+      <ul id="curiosidades"></ul>
+    </div>
+
+    <button onclick="voltarPesquisa()">Voltar</button>
+
+  </div>
+
+</section>
+
+<script>
+
+function abrirPesquisa(){
+  document.getElementById("inicio").classList.remove("ativa");
+  document.getElementById("pesquisa").classList.add("ativa");
+}
+
+function voltarPesquisa(){
+  document.getElementById("resultado").classList.remove("ativa");
+  document.getElementById("pesquisa").classList.add("ativa");
+}
+
+const dados = {
+
+  "Plástico": {
+    imagemReutilizacao: "Exemplo de reutilização plastico.jpg",
+    legendaImagem: "Fonte: boavontade.com",
+    videoYoutube: "https://www.youtube.com/watch?v=H5rbcjYYTXA",
+    descricao:
+    "O plástico é um dos materiais mais utilizados no mundo devido à sua resistência e baixo custo. Porém, quando descartado incorretamente, pode levar centenas de anos para se decompor, causando grande poluição ambiental.",
+
+    reutilizacao:[
+      "Criação de vasos para plantas",
+      "Produção de brinquedos artesanais",
+      "Confecção de móveis recicláveis",
+      "Uso em decoração sustentável",
+      "Fabricação de organizadores domésticos"
+    ],
+    reciclagem:[
+      "Separação por tipo de plástico",
+      "Lavagem para remoção de resíduos",
+      "Trituramento em pequenos pedaços",
+      "Derretimento e transformação em matéria-prima",
+      "Produção de novos objetos plásticos"
+    ],
+
+    impacto:[
+      "Redução da poluição nos oceanos",
+      "Diminuição do acúmulo em aterros",
+      "Economia de petróleo",
+      "Redução da emissão de gases poluentes"
+    ],
+
+    curiosidades:[
+      "Uma garrafa PET pode levar mais de 400 anos para se decompor.",
+      "O plástico reciclado pode virar roupas e tênis.",
+      "Existem diversos tipos de plástico reciclável."
+    ]
+  },
+
+  "Papel": {
+    imagemReutilizacao: "Exemplo de reutilização Papel.png",
+    legendaImagem: "Fonte: https://www.pensamentoverde.com.br/dicas/artesanato-criativo-com-papel-reciclado/#google_vignette",
+    videoYoutube: "https://www.youtube.com/watch?v=tJSjatMJcWs",
+    descricao:
+    "O papel é produzido a partir da celulose das árvores. Sua reciclagem ajuda a preservar florestas e reduz o consumo de água e energia.",
+
+    reutilizacao:[
+      "Produção de cadernos reciclados",
+      "Criação de artesanato",
+      "Decoração escolar",
+      "Embalagens sustentáveis",
+      "Papel para impressão reutilizado"
+    ],
+
+    reciclagem:[
+      "Coleta seletiva",
+      "Separação de impurezas",
+      "Mistura com água para formar pasta",
+      "Prensagem e secagem",
+      "Produção de novo papel"
+    ],
+
+    impacto:[
+      "Preservação das árvores",
+      "Redução do lixo urbano",
+      "Economia de água",
+      "Menor consumo energético"
+    ],
+
+    curiosidades:[
+      "O papel pode ser reciclado várias vezes.",
+      "Papel reciclado reduz o desmatamento.",
+      "Jornais antigos podem virar embalagens."
+    ]
+  },
+
+  "Vidro": {
+    imagemReutilizacao: "Exemplo reutilização vidro.jpg",
+    legendaImagem: "Fonte:Fonte: joaoneiva.es.gov.br",
+    videoYoutube: "https://www.youtube.com/shorts/l71ZnQqcNa8",
+
+    descricao: [],
+    
+
+    reutilizacao:[],
+
+    reciclagem:[],
+
+    impacto:[],
+
+    curiosidades:[]
+  },
+
+  "Metal": {
+    imagemReutilizacao: "Exemplo de reutilização metal.png",
+    legendaImagem: "fonte: https://www.dicasonline.com/luminarias-de-lata/",
+    videoYoutube: "https://www.youtube.com/watch?v=SduwLoPyPts",
+    descricao: [],
+    
+
+    reutilizacao:[],
+
+    reciclagem:[],
+
+    impacto:[],
+
+    curiosidades:[]
+  },
+
+  "Papelão": {
+    imagemReutilizacao: "Exemplo de reutilização Papelão.png",
+    legendaImagem: "fonte: pinterest",
+    videoYoutube: "https://www.youtube.com/watch?v=30MjbbAXHRs",  
+    descricao: [],
+    
+
+    reutilizacao:[],
+
+    reciclagem:[],
+
+    impacto:[],
+
+    curiosidades:[]
+  },
+
+  "Borracha": {
+    imagemReutilizacao: "Exemplo reutilização borracha.jpg",
+    legendaImagem: "Fonte: pinterest.com",
+    videoYoutube: "https://www.youtube.com/watch?v=6PdEFuYqc4s",
+    videoYoutube2: "https://www.youtube.com/watch?v=DfZuZEX4c1s",
+    descricao: [],
+    
+
+    reutilizacao:[],
+
+    reciclagem:[],
+
+    impacto:[],
+
+    curiosidades:[]
+  },
+
+  "Madeira": {
+    imagemReutilizacao: "Exemplo de reutilização Madeira.png",
+    legendaImagem: "fonte: blog.selfstorage.com.br",
+    videoYoutube: "https://www.youtube.com/watch?v=x6qOhkS8ZMU", 
+    descricao: [],
+    
+
+    reutilizacao:[],
+
+    reciclagem:[],
+
+    impacto:[],
+
+    curiosidades:[]
+  },
+
+  "Eletrônicos": {
+    imagemReutilizacao: "Exemplo de reutilização eletronicos.jpg",
+    legendaImagem: "fonte: https://www.vaicomtudo.com/16-maneiras-de-reaproveitar-eletronicos-velhos-na-decoracao.html#google_vignette",
+    videoYoutube: "https://www.youtube.com/watch?v=VkOa7leBqj0",  
+    descricao: [],
+    
+
+    reutilizacao:[],
+
+    reciclagem:[],
+
+    impacto:[],
+
+    curiosidades:[]
+  }
+
+};
+
+function mostrarInformacoes(){
+
+  const material = document.getElementById("material").value;
+
+  if(material === ""){
+    alert("Selecione um material.");
+    return;
+  }
+
+  document.getElementById("pesquisa").classList.remove("ativa");
+  document.getElementById("resultado").classList.add("ativa");
+
+  document.getElementById("tituloMaterial").innerText = material;
+
+  document.getElementById("descricao").innerText =
+    dados[material].descricao;
+
+
+  const img = document.getElementById("imagemReutilizacao");
+  if(dados[material].imagemReutilizacao){
+    img.src = dados[material].imagemReutilizacao;
+    img.style.display = "block";
+  } else {
+    img.style.display = "none";
+  }
+
+    const legenda = document.getElementById("legendaImagem");
+  if(dados[material].legendaImagem){
+    legenda.innerText = dados[material].legendaImagem;
+    legenda.style.display = "block";
+  } else {
+    legenda.style.display = "none";
+  }
+    const link = document.getElementById("linkVideo");
+  if(dados[material].videoYoutube){
+    link.href = dados[material].videoYoutube;
+    link.style.display = "block";
+  } else {
+    link.style.display = "none";
+  }
+
+    const link2 = document.getElementById("linkVideo2");
+  if(dados[material].videoYoutube2){
+    link2.href = dados[material].videoYoutube2;
+    link2.style.display = "block";
+  } else {
+  link2.style.display = "none";
+}
+
+  preencherLista("reutilizacao", dados[material].reutilizacao);
+  preencherLista("reciclagem", dados[material].reciclagem);
+  preencherLista("impacto", dados[material].impacto);
+  preencherLista("curiosidades", dados[material].curiosidades);
+}
+
+function preencherLista(id, itens){
+
+  const lista = document.getElementById(id);
+
+  lista.innerHTML = "";
+
+  itens.forEach(item => {
+
+    const li = document.createElement("li");
+
+    li.innerText = item;
+
+    lista.appendChild(li);
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>

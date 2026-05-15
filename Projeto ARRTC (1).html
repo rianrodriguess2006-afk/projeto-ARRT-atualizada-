@@ -1,0 +1,706 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrt - Reciclagem</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #000000, #a09b0be8);
+      color:white;
+      min-height:100vh;
+      overflow:hidden;
+    }
+
+    .tela{
+      width:100%;
+      height:100vh;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      padding:20px;
+      text-align:center;
+    }
+
+    .ativa{
+      display:flex;
+    }
+
+    h1{
+      font-size:75px;
+      margin-bottom:20px;
+      text-shadow:2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    h2{
+      margin-bottom:20px;
+      font-size:38px;
+    }
+
+    p{
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    button{
+      margin-top:20px;
+      padding:15px 35px;
+      border:none;
+      border-radius:12px;
+      background:white;
+      color:#1b5e20;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#e8f5e9;
+    }
+
+    .box{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:20px;
+      width:90%;
+      max-width:900px;
+      backdrop-filter: blur(10px);
+      overflow-y:auto;
+      max-height:90vh;
+    }
+
+    select{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      font-size:18px;
+      margin-top:15px;
+      outline:none;
+    }
+
+    .secao{
+      margin-top:25px;
+      text-align:left;
+    }
+
+    .secao h3{
+      margin-bottom:10px;
+      color:#dcedc8;
+      font-size:24px;
+    }
+
+    ul{
+      margin-left:20px;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .descricao{
+      margin-top:15px;
+      font-size:18px;
+      text-align:justify;
+    }
+
+    #imagemReutilizacao {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 15px;
+      border-radius: 12px;
+      display: block;
+    }
+
+  </style>
+</head>
+
+<body>
+<a href="index.HTML">Àrea Principal</a>
+<section id="inicio" class="tela ativa">
+
+  <h1>Projeto</h1>
+  <h1>ARRT</h1>
+
+  <button onclick="abrirPesquisa()">Iniciar</button>
+
+</section>
+
+<section id="pesquisa" class="tela">
+
+  <div class="box">
+
+    <h2>Escolha um material que você deseja pesquisar</h2>
+
+    <select id="material">
+
+      <option value="">Selecione um material</option>
+      <option value="Plástico">Plástico</option>
+      <option value="Papel">Papel</option>
+      <option value="Vidro">Vidro</option>
+      <option value="Metal">Metal</option>
+      <option value="Papelão">Papelão</option>
+      <option value="Borracha">Borracha</option>
+      <option value="Madeira">Madeira</option>
+      <option value="Eletrônicos">Eletrônicos</option>
+
+    </select>
+
+    <button onclick="mostrarInformacoes()">Pesquisar</button>
+
+  </div>
+
+</section>
+
+<section id="resultado" class="tela">
+
+  <div class="box">
+
+    <h2 id="tituloMaterial"></h2>
+
+    <p class="descricao" id="descricao"></p>
+
+    <div class="secao">
+      <h3>Formas de Reutilização</h3>
+      <ul id="reutilizacao"></ul>
+      <img id="imagemReutilizacao" src="" alt="Exemplo de reutilização plastico" style="display:none;">
+      <p class="legendaImagem" id="legendaImagem"></p>
+      <a id="linkVideo" href="" target="_blank" style="display:none; color:white;"> ▶️ Assistir vídeo de exemplo
+      </a>
+      <a id="linkVideo2" href="" target="_blank" style="display:none; color:white;">
+        ▶️ Assistir vídeo de exemplo
+      </a>
+    </div>
+
+    <div class="secao">
+      <h3>Processo de Reciclagem</h3>
+      <ul id="reciclagem"></ul>
+    </div>
+
+    <div class="secao">
+      <h3>Impactos Ambientais Positivos</h3>
+      <ul id="impacto"></ul>
+    </div>
+
+    <div class="secao">
+      <h3>Curiosidades</h3>
+      <ul id="curiosidades"></ul>
+    </div>
+
+    <button onclick="voltarPesquisa()">Voltar</button>
+
+  </div>
+
+</section>
+
+<script>
+
+function abrirPesquisa(){
+  document.getElementById("inicio").classList.remove("ativa");
+  document.getElementById("pesquisa").classList.add("ativa");
+}
+
+function voltarPesquisa(){
+  document.getElementById("resultado").classList.remove("ativa");
+  document.getElementById("pesquisa").classList.add("ativa");
+}
+
+const dados = {
+
+  "Plástico": {
+  imagemReutilizacao: "Exemplo de reutilização plastico.jpg",
+  legendaImagem: "Fonte: boavontade.com",
+  videoYoutube: "https://www.youtube.com/watch?v=H5rbcjYYTXA",
+
+  descricao:
+  "O plástico é um dos materiais mais utilizados no mundo devido à sua resistência, leveza e baixo custo de produção. Está presente em embalagens, utensílios domésticos, brinquedos, equipamentos eletrônicos e diversos produtos do cotidiano. Apesar de sua utilidade, o descarte inadequado do plástico gera sérios problemas ambientais, já que muitos tipos podem levar centenas de anos para se decompor na natureza. Quando jogado em rios, mares ou terrenos baldios, o plástico contribui para a poluição ambiental, prejudica animais e compromete ecossistemas inteiros. A reciclagem e a reutilização ajudam a reduzir esses impactos e promovem um consumo mais sustentável.",
+
+  reutilizacao:[
+    "Criação de vasos para plantas utilizando garrafas PET",
+    "Produção de brinquedos artesanais com tampinhas e embalagens",
+    "Confecção de móveis recicláveis como cadeiras e mesas",
+    "Uso em decoração sustentável para jardins e ambientes internos",
+    "Fabricação de organizadores domésticos para materiais escolares",
+    "Transformação de garrafas em luminárias decorativas",
+    "Construção de hortas verticais utilizando recipientes plásticos",
+    "Produção de acessórios como bolsas e carteiras recicladas"
+  ],
+
+  reciclagem:[
+    "Separação por tipo e cor do plástico",
+    "Lavagem completa para remoção de resíduos e impurezas",
+    "Trituramento em pequenos fragmentos",
+    "Processo de derretimento em altas temperaturas",
+    "Transformação em matéria-prima reciclada",
+    "Produção de novos objetos plásticos",
+    "Fabricação de fibras para roupas e calçados",
+    "Reutilização industrial em embalagens e peças automotivas"
+  ],
+
+  impacto:[
+    "Redução da poluição dos oceanos e rios",
+    "Diminuição do acúmulo de resíduos em aterros sanitários",
+    "Economia de petróleo utilizado na fabricação",
+    "Redução da emissão de gases poluentes",
+    "Preservação da vida marinha",
+    "Incentivo à economia circular",
+    "Geração de empregos na cadeia de reciclagem",
+    "Maior conscientização ambiental da população"
+  ],
+
+  curiosidades:[
+    "Uma garrafa PET pode levar mais de 400 anos para se decompor.",
+    "O plástico reciclado pode ser transformado em roupas e tênis.",
+    "Existem diversos tipos de plástico reciclável identificados por símbolos numéricos.",
+    "Muitos brinquedos e utensílios podem ser produzidos com plástico reciclado.",
+    "O Brasil está entre os países que mais consomem plástico descartável.",
+    "Alguns tipos de plástico podem ser reciclados várias vezes."
+  ]
+},
+
+"Papel": {
+  imagemReutilizacao: "Exemplo de reutilização Papel.png",
+  legendaImagem: "Fonte: https://www.pensamentoverde.com.br/dicas/artesanato-criativo-com-papel-reciclado/#google_vignette",
+  videoYoutube: "https://www.youtube.com/watch?v=tJSjatMJcWs",
+
+  descricao:
+  "O papel é produzido principalmente a partir da celulose extraída das árvores. É um material muito utilizado em livros, cadernos, embalagens, jornais e documentos. A reciclagem do papel é extremamente importante para reduzir o desmatamento, economizar água e diminuir o consumo de energia nas indústrias. Quando descartado corretamente, o papel pode ser reciclado diversas vezes e transformado em novos produtos. Além disso, a reutilização do papel em atividades escolares, artesanato e embalagens contribui para práticas mais sustentáveis no cotidiano.",
+
+  reutilizacao:[
+    "Produção de cadernos reciclados",
+    "Criação de artesanato decorativo",
+    "Decoração escolar e painéis educativos",
+    "Confecção de embalagens sustentáveis",
+    "Uso de folhas reutilizadas para impressão",
+    "Produção de cartões personalizados",
+    "Montagem de brinquedos educativos",
+    "Criação de papel machê para esculturas"
+  ],
+
+  reciclagem:[
+    "Coleta seletiva do papel usado",
+    "Separação de grampos, plásticos e impurezas",
+    "Mistura com água para formar uma pasta de celulose",
+    "Processo de filtragem e limpeza",
+    "Prensagem e secagem das folhas",
+    "Produção de novo papel reciclado",
+    "Transformação em caixas e embalagens",
+    "Reaproveitamento industrial da matéria-prima"
+  ],
+
+  impacto:[
+    "Preservação das árvores e florestas",
+    "Redução do lixo urbano",
+    "Economia significativa de água",
+    "Menor consumo energético nas fábricas",
+    "Redução da poluição do solo",
+    "Diminuição das emissões de gases do efeito estufa",
+    "Incentivo à educação ambiental",
+    "Fortalecimento da coleta seletiva"
+  ],
+
+  curiosidades:[
+    "O papel pode ser reciclado várias vezes.",
+    "Papel reciclado ajuda a reduzir o desmatamento.",
+    "Jornais antigos podem virar embalagens e caixas.",
+    "Uma tonelada de papel reciclado pode salvar dezenas de árvores.",
+    "Papéis engordurados ou sujos geralmente não podem ser reciclados.",
+    "O primeiro papel surgiu há mais de 2 mil anos na China."
+  ]
+},
+
+"Vidro": {
+  imagemReutilizacao: "Exemplo reutilização vidro.jpg",
+  legendaImagem: "Fonte: joaoneiva.es.gov.br",
+  videoYoutube: "https://www.youtube.com/shorts/l71ZnQqcNa8",
+
+  descricao:
+  "O vidro é um material produzido principalmente a partir da areia, calcário e barrilha. É muito utilizado em garrafas, potes, janelas e utensílios domésticos devido à sua resistência e transparência. Uma das maiores vantagens do vidro é que ele pode ser reciclado infinitamente sem perder qualidade. Quando descartado incorretamente, pode causar acidentes e aumentar o volume de resíduos no meio ambiente. A reciclagem do vidro reduz a extração de recursos naturais e economiza energia industrial.",
+
+  reutilizacao:[
+    "Transformação de garrafas em vasos decorativos",
+    "Criação de luminárias artesanais",
+    "Uso de potes para armazenamento de alimentos",
+    "Produção de objetos decorativos",
+    "Confecção de copos e recipientes personalizados",
+    "Decoração de jardins com garrafas coloridas",
+    "Criação de terrários para plantas",
+    "Reutilização em projetos artísticos"
+  ],
+
+  reciclagem:[
+    "Separação por cores do vidro",
+    "Remoção de tampas e resíduos",
+    "Trituramento em pequenos pedaços",
+    "Derretimento em fornos industriais",
+    "Transformação em nova matéria-prima",
+    "Produção de novas embalagens",
+    "Fabricação de vidros para construção",
+    "Reaproveitamento contínuo sem perda de qualidade"
+  ],
+
+  impacto:[
+    "Redução da extração de areia e minerais",
+    "Economia de energia na fabricação",
+    "Diminuição da poluição ambiental",
+    "Redução do volume de resíduos em aterros",
+    "Menor emissão de gases poluentes",
+    "Conservação de recursos naturais",
+    "Incentivo à coleta seletiva",
+    "Maior sustentabilidade industrial"
+  ],
+
+  curiosidades:[
+    "O vidro pode ser reciclado infinitas vezes.",
+    "Garrafas de vidro recicladas economizam energia na produção.",
+    "O vidro leva milhares de anos para se decompor.",
+    "Vidros quebrados podem ser transformados em novos produtos rapidamente.",
+    "Nem todos os tipos de vidro podem ser reciclados juntos.",
+    "A reciclagem do vidro reduz significativamente a poluição industrial."
+  ]
+},
+
+"Metal": {
+  imagemReutilizacao: "Exemplo de reutilização metal.png",
+  legendaImagem: "fonte: https://www.dicasonline.com/luminarias-de-lata/",
+  videoYoutube: "https://www.youtube.com/watch?v=SduwLoPyPts",
+
+  descricao:
+  "Os metais estão presentes em latas, fios, estruturas, eletrodomésticos e diversos objetos do cotidiano. Materiais como alumínio, aço e ferro possuem grande durabilidade e alto valor de reciclagem. A reciclagem dos metais reduz a necessidade de mineração, economiza energia e diminui os impactos ambientais causados pela extração mineral. Além disso, metais reciclados podem retornar ao mercado com a mesma qualidade do material original.",
+
+  reutilizacao:[
+    "Transformação de latas em luminárias",
+    "Criação de porta-lápis artesanais",
+    "Produção de esculturas decorativas",
+    "Fabricação de móveis industriais",
+    "Uso em decoração sustentável",
+    "Construção de brinquedos recicláveis",
+    "Produção de suportes e organizadores",
+    "Reaproveitamento de peças metálicas em oficinas"
+  ],
+
+  reciclagem:[
+    "Coleta seletiva de materiais metálicos",
+    "Separação entre alumínio, aço e ferro",
+    "Compactação e prensagem",
+    "Derretimento em altas temperaturas",
+    "Purificação do metal reciclado",
+    "Produção de novas peças metálicas",
+    "Reutilização industrial do alumínio",
+    "Transformação em embalagens e estruturas"
+  ],
+
+  impacto:[
+    "Redução da mineração",
+    "Economia de energia industrial",
+    "Diminuição da poluição ambiental",
+    "Menor consumo de recursos naturais",
+    "Redução de resíduos em aterros",
+    "Geração de renda para cooperativas",
+    "Menor emissão de gases poluentes",
+    "Fortalecimento da economia sustentável"
+  ],
+
+  curiosidades:[
+    "O alumínio pode ser reciclado infinitas vezes.",
+    "Latas recicladas retornam ao mercado rapidamente.",
+    "A reciclagem do alumínio economiza muita energia.",
+    "Metais possuem alto valor comercial na reciclagem.",
+    "Grande parte das latas de alumínio no Brasil é reciclada.",
+    "Metais reciclados mantêm a mesma qualidade do original."
+  ]
+},
+
+"Papelão": {
+  imagemReutilizacao: "Exemplo de reutilização Papelão.png",
+  legendaImagem: "fonte: pinterest",
+  videoYoutube: "https://www.youtube.com/watch?v=30MjbbAXHRs",
+
+  descricao:
+  "O papelão é amplamente utilizado em caixas, embalagens e transporte de mercadorias. Produzido a partir de fibras de papel reciclado ou celulose, ele é resistente, leve e biodegradável. Sua reciclagem ajuda a reduzir o desmatamento e o desperdício de materiais. O reaproveitamento do papelão também é muito comum em projetos artesanais, escolares e organizacionais.",
+
+  reutilizacao:[
+    "Criação de brinquedos infantis",
+    "Produção de organizadores domésticos",
+    "Confecção de maquetes escolares",
+    "Uso em decoração sustentável",
+    "Produção de móveis artesanais",
+    "Criação de casinhas para animais",
+    "Montagem de painéis decorativos",
+    "Reaproveitamento em embalagens"
+  ],
+
+  reciclagem:[
+    "Coleta seletiva do papelão",
+    "Separação de fitas e resíduos",
+    "Trituramento das fibras",
+    "Mistura com água para formação da pasta",
+    "Prensagem e secagem",
+    "Produção de novas chapas de papelão",
+    "Transformação em embalagens recicladas",
+    "Reutilização industrial sustentável"
+  ],
+
+  impacto:[
+    "Redução do desmatamento",
+    "Diminuição do lixo urbano",
+    "Economia de água e energia",
+    "Redução da poluição ambiental",
+    "Menor ocupação de aterros sanitários",
+    "Incentivo à coleta seletiva",
+    "Fortalecimento da reciclagem urbana",
+    "Conscientização ambiental"
+  ],
+
+  curiosidades:[
+    "O papelão pode ser reciclado diversas vezes.",
+    "Caixas recicladas ajudam a reduzir o corte de árvores.",
+    "O papelão é biodegradável.",
+    "Muitas embalagens são produzidas com material reciclado.",
+    "O reaproveitamento do papelão é comum em escolas.",
+    "O papelão reciclado possui grande importância logística."
+  ]
+},
+
+"Borracha": {
+  imagemReutilizacao: "Exemplo reutilização borracha.jpg",
+  legendaImagem: "Fonte: pinterest.com",
+  videoYoutube: "https://www.youtube.com/watch?v=6PdEFuYqc4s",
+  videoYoutube2: "https://www.youtube.com/watch?v=DfZuZEX4c1s",
+
+  descricao:
+  "A borracha é um material flexível utilizado principalmente em pneus, calçados, mangueiras e objetos industriais. Pode ser natural ou sintética e possui grande resistência ao desgaste. O descarte inadequado da borracha causa impactos ambientais, principalmente devido ao acúmulo de pneus em terrenos e rios. A reciclagem permite transformar a borracha em novos produtos e reduz problemas ambientais.",
+
+  reutilizacao:[
+    "Transformação de pneus em jardins decorativos",
+    "Criação de balanços para parques",
+    "Produção de tapetes reciclados",
+    "Uso em decoração de ambientes",
+    "Confecção de vasos para plantas",
+    "Produção de pisos em áreas esportivas",
+    "Criação de móveis artesanais",
+    "Reaproveitamento em brinquedos"
+  ],
+
+  reciclagem:[
+    "Coleta de pneus e materiais de borracha",
+    "Separação dos resíduos metálicos",
+    "Trituramento da borracha",
+    "Transformação em grânulos reciclados",
+    "Produção de pisos e asfaltos ecológicos",
+    "Fabricação de novos produtos",
+    "Uso industrial em borracha reaproveitada",
+    "Reutilização em projetos urbanos"
+  ],
+
+  impacto:[
+    "Redução do descarte irregular de pneus",
+    "Diminuição da proliferação de mosquitos",
+    "Menor poluição ambiental",
+    "Economia de recursos naturais",
+    "Redução de resíduos em aterros",
+    "Produção de materiais sustentáveis",
+    "Melhoria da limpeza urbana",
+    "Incentivo à reciclagem industrial"
+  ],
+
+  curiosidades:[
+    "Pneus podem levar centenas de anos para se decompor.",
+    "A borracha reciclada é utilizada em asfaltos ecológicos.",
+    "Pneus reutilizados ajudam na decoração sustentável.",
+    "O acúmulo de pneus pode favorecer doenças.",
+    "A borracha natural vem do látex das árvores.",
+    "Muitos parques utilizam pisos feitos com borracha reciclada."
+  ]
+},
+
+"Madeira": {
+  imagemReutilizacao: "Exemplo de reutilização Madeira.png",
+  legendaImagem: "fonte: blog.selfstorage.com.br",
+  videoYoutube: "https://www.youtube.com/watch?v=x6qOhkS8ZMU",
+
+  descricao:
+  "A madeira é um recurso natural muito utilizado na fabricação de móveis, construções, utensílios e objetos decorativos. Quando proveniente de manejo sustentável e reciclada corretamente, pode ser reaproveitada diversas vezes. O descarte inadequado da madeira contribui para o desperdício de recursos naturais e aumento de resíduos. Sua reutilização em móveis e artesanato ajuda a reduzir impactos ambientais.",
+
+  reutilizacao:[
+    "Produção de móveis rústicos",
+    "Criação de objetos decorativos",
+    "Construção de jardins verticais",
+    "Fabricação de brinquedos artesanais",
+    "Reaproveitamento de pallets",
+    "Produção de prateleiras recicladas",
+    "Confecção de mesas e bancos",
+    "Uso em projetos de decoração sustentável"
+  ],
+
+  reciclagem:[
+    "Separação da madeira reutilizável",
+    "Remoção de pregos e impurezas",
+    "Trituramento em cavacos",
+    "Produção de placas de madeira reciclada",
+    "Transformação em biomassa energética",
+    "Fabricação de móveis reciclados",
+    "Reutilização industrial",
+    "Aproveitamento em compostagem específica"
+  ],
+
+  impacto:[
+    "Redução do desmatamento",
+    "Menor desperdício de recursos naturais",
+    "Diminuição de resíduos sólidos",
+    "Economia de matéria-prima",
+    "Redução da poluição ambiental",
+    "Incentivo ao manejo sustentável",
+    "Maior preservação das florestas",
+    "Fortalecimento da economia circular"
+  ],
+
+  curiosidades:[
+    "Pallets de madeira são muito reutilizados em decoração.",
+    "A madeira pode ser transformada em energia.",
+    "Móveis antigos podem ser restaurados e reutilizados.",
+    "A reciclagem da madeira reduz o desperdício.",
+    "Algumas madeiras levam décadas para crescer.",
+    "A serragem pode ser reaproveitada em diversos processos."
+  ]
+},
+
+"Eletrônicos": {
+  imagemReutilizacao: "Exemplo de reutilização eletronicos.jpg",
+  legendaImagem: "fonte: https://www.vaicomtudo.com/16-maneiras-de-reaproveitar-eletronicos-velhos-na-decoracao.html#google_vignette",
+  videoYoutube: "https://www.youtube.com/watch?v=VkOa7leBqj0",
+
+  descricao:
+  "Os resíduos eletrônicos incluem celulares, computadores, televisores, baterias e outros aparelhos tecnológicos descartados. Esses materiais possuem metais pesados e componentes tóxicos que podem contaminar o solo e a água quando descartados incorretamente. A reciclagem de eletrônicos permite recuperar metais valiosos e reduzir impactos ambientais. Além disso, muitos equipamentos podem ser reutilizados ou reformados antes do descarte final.",
+
+  reutilizacao:[
+    "Transformação de monitores em aquários decorativos",
+    "Criação de peças artísticas com componentes eletrônicos",
+    "Reutilização de computadores para estudos",
+    "Aproveitamento de peças em manutenção técnica",
+    "Produção de luminárias tecnológicas",
+    "Doação de aparelhos ainda funcionais",
+    "Criação de decoração sustentável",
+    "Uso educativo em cursos de eletrônica"
+  ],
+
+  reciclagem:[
+    "Coleta em pontos especializados",
+    "Desmontagem dos equipamentos",
+    "Separação de metais, plásticos e vidro",
+    "Remoção de componentes tóxicos",
+    "Recuperação de metais valiosos",
+    "Processamento industrial dos materiais",
+    "Produção de novas peças eletrônicas",
+    "Descarte seguro de resíduos perigosos"
+  ],
+
+  impacto:[
+    "Redução da contaminação do solo e da água",
+    "Recuperação de metais preciosos",
+    "Menor extração de recursos minerais",
+    "Diminuição do lixo eletrônico",
+    "Redução da poluição ambiental",
+    "Incentivo ao descarte consciente",
+    "Geração de empregos especializados",
+    "Promoção da sustentabilidade tecnológica"
+  ],
+
+  curiosidades:[
+    "Celulares possuem metais preciosos como ouro e prata.",
+    "O lixo eletrônico cresce rapidamente no mundo.",
+    "Baterias descartadas incorretamente podem contaminar o solo.",
+    "Muitos eletrônicos podem ser reaproveitados antes da reciclagem.",
+    "A reciclagem eletrônica exige cuidados especiais.",
+    "Diversos componentes eletrônicos possuem alto valor econômico."
+  ]
+}
+
+};
+
+function mostrarInformacoes(){
+
+  const material = document.getElementById("material").value;
+
+  if(material === ""){
+    alert("Selecione um material.");
+    return;
+  }
+
+  document.getElementById("pesquisa").classList.remove("ativa");
+  document.getElementById("resultado").classList.add("ativa");
+
+  document.getElementById("tituloMaterial").innerText = material;
+
+  document.getElementById("descricao").innerText =
+    dados[material].descricao;
+
+
+  const img = document.getElementById("imagemReutilizacao");
+  if(dados[material].imagemReutilizacao){
+    img.src = dados[material].imagemReutilizacao;
+    img.style.display = "block";
+  } else {
+    img.style.display = "none";
+  }
+
+    const legenda = document.getElementById("legendaImagem");
+  if(dados[material].legendaImagem){
+    legenda.innerText = dados[material].legendaImagem;
+    legenda.style.display = "block";
+  } else {
+    legenda.style.display = "none";
+  }
+    const link = document.getElementById("linkVideo");
+  if(dados[material].videoYoutube){
+    link.href = dados[material].videoYoutube;
+    link.style.display = "block";
+  } else {
+    link.style.display = "none";
+  }
+
+    const link2 = document.getElementById("linkVideo2");
+  if(dados[material].videoYoutube2){
+    link2.href = dados[material].videoYoutube2;
+    link2.style.display = "block";
+  } else {
+  link2.style.display = "none";
+}
+
+  preencherLista("reutilizacao", dados[material].reutilizacao);
+  preencherLista("reciclagem", dados[material].reciclagem);
+  preencherLista("impacto", dados[material].impacto);
+  preencherLista("curiosidades", dados[material].curiosidades);
+}
+
+function preencherLista(id, itens){
+
+  const lista = document.getElementById(id);
+
+  lista.innerHTML = "";
+
+  itens.forEach(item => {
+
+    const li = document.createElement("li");
+
+    li.innerText = item;
+
+    lista.appendChild(li);
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
